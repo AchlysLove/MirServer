@@ -1,0 +1,6 @@
+# Keep shell scripts LF even though Windows machines often set
+# core.autocrlf=true (CRLF would make them fail with "\r: command not found").
+*.sh        text eol=lf
+.githooks/* text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
