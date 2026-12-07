@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Blocks commits that introduce paths Windows cannot check out.
+# Enable once per clone with: git config core.hooksPath .githooks
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+exec bash "$root/scripts/check-windows-paths.sh"

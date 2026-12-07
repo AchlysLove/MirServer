@@ -1,0 +1,22 @@
+name: Windows checkout guard
+
+# `git clone` aborts on Windows if any tracked path uses a backslash,
+# a `..` segment, a reserved device name, etc. Guard main so the repo
+# stays clonable.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-safe-paths:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tracked paths are Windows-safe
+        run: bash scripts/check-windows-paths.sh
